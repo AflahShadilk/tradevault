@@ -26,7 +26,7 @@ abstract class AppTypography {
   // Responsive Typography helpers
   static TextStyle headline(BuildContext context) {
     return TextStyle(
-      fontSize: ResponsiveDisplay.value(context, mobile: 22, tablet: 26, desktop: 30),
+      fontSize: ResponsiveValue<double>(context, small: 22, medium: 26, large: 30).value,
       fontWeight: FontWeight.w700,
       letterSpacing: -0.5,
     );
@@ -34,7 +34,7 @@ abstract class AppTypography {
 
   static TextStyle metric(BuildContext context) {
     return TextStyle(
-      fontSize: ResponsiveDisplay.value(context, mobile: 28, tablet: 34, desktop: 40),
+      fontSize: ResponsiveValue<double>(context, small: 28, medium: 34, large: 40).value,
       fontWeight: FontWeight.w800,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
