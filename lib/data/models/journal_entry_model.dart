@@ -6,7 +6,9 @@ class JournalEntryModel {
       id: json['id'] as String,
       tradeId: json['trade_id'] as String,
       notes: json['notes'] as String?,
-      emotion: json['emotion'] as String?,
+      emotion: json['emotion'] != null
+          ? TradeEmotion.values.byName(json['emotion'] as String)
+          : null,
       screenshotUrls: (json['screenshot_urls'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??
@@ -20,7 +22,7 @@ class JournalEntryModel {
     return {
       'trade_id': entry.tradeId,
       'notes': entry.notes,
-      'emotion': entry.emotion,
+      'emotion': entry.emotion?.name,
       'screenshot_urls': entry.screenshotUrls,
     };
   }

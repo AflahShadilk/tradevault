@@ -10,7 +10,7 @@ class Trade with _$Trade {
     required String accountId,
     required int ticketId,
     required String symbol,
-    required String direction,
+    required TradeDirection direction,
     required double volume,
     required double openPrice,
     required double closePrice,
@@ -24,3 +24,5 @@ class Trade with _$Trade {
 
   factory Trade.fromJson(Map<String, dynamic> json) => _$TradeFromJson(json);
 }
+
+enum TradeDirection { buy, sell }

@@ -9,7 +9,7 @@ class JournalEntry with _$JournalEntry {
     required String id,
     required String tradeId,
     String? notes,
-    String? emotion,
+    TradeEmotion? emotion,
     @Default([]) List<String> screenshotUrls,
     required DateTime createdAt,
     required DateTime updatedAt,
@@ -17,3 +17,5 @@ class JournalEntry with _$JournalEntry {
 
   factory JournalEntry.fromJson(Map<String, dynamic> json) => _$JournalEntryFromJson(json);
 }
+
+enum TradeEmotion { calm, confident, anxious, fearful, greedy, revengeful }
